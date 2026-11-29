@@ -1,9 +1,7 @@
 plugins {
     kotlin("jvm") version "2.4.21"
     id("org.jetbrains.dokka") version "2.3.0"
-    `maven-publish`
-    signing
-    id("io.github.gradle-nexus.publish-plugin") version "2.0.0"
+    id("com.vanniktech.maven.publish") version "0.35.0"
     id("ru.vyarus.github-info") version "2.0.0"
     id("org.hildan.github.changelog") version "3.0.0"
 }
@@ -34,51 +32,19 @@ tasks.test {
     useJUnitPlatform()
 }
 
-val sourcesJar by tasks.creating(Jar::class) {
-    archiveClassifier.set("sources")
-    from(sourceSets.main.get().allSource)
-}
+mavenPublishing {
+    publishToMavenCentral()
+    signAllPublications()
 
-val dokkaJavadocJar by tasks.creating(Jar::class) {
-    group = JavaBasePlugin.DOCUMENTATION_GROUP
-    description = "Assembles Kotlin docs with Dokka into a Javadoc jar"
-    archiveClassifier.set("javadoc")
-    from(tasks.dokkaJavadoc)
-}
-
-nexusPublishing {
-    packageGroup.set("org.hildan")
-    repositories {
-        sonatype()
-    }
-}
-
-publishing {
-    publications {
-        create<MavenPublication>("maven") {
-            from(components["kotlin"])
-
-            artifact(sourcesJar)
-            artifact(dokkaJavadocJar)
-
-            pom {
-                name.set(project.name)
-                description.set(project.description)
-                developers {
-                    developer {
-                        id.set("joffrey-bion")
-                        name.set("Joffrey Bion")
-                        email.set("joffrey.bion@gmail.com")
-                    }
-                }
+    pom {
+        name.set(project.name)
+        description.set(project.description)
+        developers {
+            developer {
+                id.set("joffrey-bion")
+                name.set("Joffrey Bion")
+                email.set("joffrey.bion@gmail.com")
             }
         }
     }
-}
-
-signing {
-    val signingKey: String? by project
-    val signingPassword: String? by project
-    useInMemoryPgpKeys(signingKey, signingPassword)
-    sign(publishing.publications["maven"])
 }

@@ -14,6 +14,10 @@ on:
 
 run-name: "Release ${{ inputs.version }}"
 
+# We don't need any permissions here, because they are handled in the PAT (we even check out with it)
+permissions:
+  contents: none
+
 jobs:
   release:
     runs-on: ubuntu-latest

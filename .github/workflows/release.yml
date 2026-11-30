@@ -14,9 +14,8 @@ on:
 
 run-name: "Release ${{ inputs.version }}"
 
-# We don't need any permissions here, because they are handled in the PAT (we even check out with it)
 permissions:
-  contents: none
+  contents: write # to create the GitHub release and push the tag (pushing the changelog is done with the checkout PAT)
 
 jobs:
   release:

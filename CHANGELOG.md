@@ -1,5 +1,13 @@
 # Change Log
 
+## [1.7.0](https://github.com/joffrey-bion/simple-ocr/tree/1.7.0) (2026-11-30)
+[View commits](https://github.com/joffrey-bion/simple-ocr/compare/1.6.0...1.7.0)
+
+**Upgraded dependencies:**
+
+- Bump jvm from 2.2.20 to 2.4.21 [\#118](https://github.com/joffrey-bion/simple-ocr/pull/118) ([@dependabot[bot]](https://github.com/apps/dependabot))
+- Bump Kotlin from 2.1.21 to 2.2.20 [\#81](https://github.com/joffrey-bion/simple-ocr/pull/81) ([@dependabot[bot]](https://github.com/apps/dependabot))
+
 ## [1.6.0](https://github.com/joffrey-bion/simple-ocr/tree/1.6.0) (2025-05-24)
 [View commits](https://github.com/joffrey-bion/simple-ocr/compare/1.5.0...1.6.0)
 

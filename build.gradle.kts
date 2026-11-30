@@ -1,7 +1,7 @@
 plugins {
     kotlin("jvm") version "2.4.21"
     id("org.jetbrains.dokka") version "2.3.0"
-    id("com.vanniktech.maven.publish") version "0.35.0"
+    id("com.vanniktech.maven.publish") version "0.37.0"
     id("ru.vyarus.github-info") version "2.0.0"
     id("org.hildan.github.changelog") version "3.0.0"
 }
